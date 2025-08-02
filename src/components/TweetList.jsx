@@ -1,10 +1,16 @@
 import Tweet from "./Tweet";
 
-const TweetList = ({ tweets }) => {
+const TweetList = ({ tweets, name, setTweets }) => {
   return (
     <div className="tweet-list">
-      {tweets.map((tweet, index) => (
-        <Tweet key={index} name={tweet.name} message={tweet.message} />
+      {tweets.map((tweet) => (
+        <Tweet
+          key={tweet.id}
+          setTweets={setTweets}
+          name={name}
+          tweet={tweet}
+          tweets={tweets}
+        />
       ))}
     </div>
   );
